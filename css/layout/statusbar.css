@@ -1,0 +1,39 @@
+/* ── Status bar ── */
+#status-bar {
+  height: var(--statusbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 0 var(--sp-3);
+  background: var(--accent);
+  color: var(--text-on-accent, var(--bg-base));
+  font-size: var(--text-xs);
+  flex-shrink: 0;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+.status-item .material-symbols-outlined { font-size: 13px; }
+.status-item.active { opacity: 1; font-weight: 600; }
+.status-spacer { flex: 1; }
+
+/* Offline-readiness badge — monochrome pill so it reads on the accent bar.
+   State is carried by the icon + label, never by colour alone. */
+#status-offline {
+  gap: 5px;
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}
+#status-offline[data-state="degraded"] { opacity: 0.72; border-style: dashed; }
+#status-offline[data-state="failed"]   { opacity: 1;    border-style: dashed; }
